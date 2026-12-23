@@ -3,7 +3,7 @@
  const KEY="codelab-cpp-2026-v1";
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch{return {};}};
- const old=read(), state={codes:old.codes||{},results:old.results||{},clocks:old.clocks||{},custom:old.custom||null,minutes:old.minutes||90};
+ const old=read(), state={codes:old.codes||{},results:old.results||{},clocks:old.clocks||{},custom:old.custom||null,minutes:old.minutes||90,safeMode:!!old.safeMode};
  let bank,base,exam=null,qi=0,busy=false,hint=false,customInput="",runResult=null,view="home";
  const local=(location.hostname==="localhost"||location.hostname==="127.0.0.1")&&new URLSearchParams(location.search).get("judge")==="local";
  $("judge-label").textContent=local?"C++17 · Local":"C++17 · Online";
@@ -55,7 +55,7 @@
    main.innerHTML=`<section class="exam-header"><div class="exam-heading"><button class="back" data-action="home">← Tất cả đề</button><h1>${esc(exam.title)} <span>· ${esc(exam.subtitle||"Luyện tập")}</span></h1><p>${ac(exam)}/4 câu đạt tối đa · Điểm lần nộp gần nhất: <b>${C.fmt(score(exam))}/10</b></p></div><div class="timer"><span>THỜI GIAN CÒN LẠI</span><strong id="clock">--:--:--</strong><button data-action="restart-clock" class="link-mini">Đặt lại</button></div></section>
    <nav class="question-nav">${exam.questions.map((id,i)=>{const x=question(id),a=result(exam,i);return `<button data-action="question" data-index="${i}" class="question-tab ${i===qi?"active":""}"><span class="q-number">${i+1}</span><span><b>${esc(x.title)}</b><small>${C.levels[x.level].label} · ${C.fmt(C.levels[x.level].points)}đ</small></span>${a?`<em class="${a.passed===a.total?"ok":"partial"}">${C.fmt(a.score)}đ</em>`:""}</button>`;}).join("")}</nav>
    <div class="workspace"><article class="statement panel"><div class="panel-title"><span>ĐỀ BÀI</span>${pill(q.level)}</div><h2>${esc(q.title)}</h2><div class="tags">${q.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="body-text">${esc(q.desc)}</div><h3>Input</h3><div class="body-text">${esc(q.input)}</div><h3>Output</h3><div class="body-text">${esc(q.output)}</div><h3>Ví dụ</h3><div class="sample"><div><div class="sample-label">INPUT <button data-action="copy-input">Sao chép</button></div><pre>${esc(q.tests[0].input)}</pre></div><div><div class="sample-label">OUTPUT</div><pre>${esc(q.tests[0].output)}</pre></div></div><button class="hint-button" data-action="hint">${hint?"▾ Ẩn gợi ý":"▸ Xem gợi ý tư duy"}</button>${hint?`<div class="hint">${esc(q.hint||"Hãy tách dữ liệu, xử lý từng trường hợp và thử các giá trị biên.")}</div>`:""}</article>
-   <section class="coding panel"><div class="panel-title editor-title"><span>TRÌNH SOẠN THẢO</span><span class="language">C++17</span></div><div class="editor-toolbar"><span>main.cpp</span><div><button data-action="download-code">Tải code</button><button data-action="reset-code">Đặt lại</button></div></div><textarea id="editor" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code C++" placeholder="Viết chương trình C++ ở đây"></textarea><div class="editor-bottom"><span id="editor-status">Tự động lưu trên trình duyệt</span><span id="lines">1 dòng</span></div><div class="submit-bar"><small>${local?"Chấm trên máy của bạn":"Chấm C++ thật qua Wandbox"}</small><div>${button("Chạy thử","run")}${button("Nộp bài →","submit","primary")}</div></div>
+   <section class="coding panel"><div class="panel-title editor-title"><span>TRÌNH SOẠN THẢO</span><span class="language">C++17</span></div><div class="editor-toolbar"><span>main.cpp</span><div><button data-action="download-code">Tải code</button><button data-action="reset-code">Đặt lại</button></div></div><textarea id="editor" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code C++" placeholder="Viết chương trình C++ ở đây"></textarea><div class="editor-bottom"><span id="editor-status">Tự động lưu trên trình duyệt</span><span id="lines">1 dòng</span></div><div class="submit-bar"><small>${local?"Chấm trên máy của bạn":'<label title="Biên dịch riêng từng test, dùng khi cần đối chiếu kết quả"><input type="checkbox" id="safe-mode" '+(state.safeMode?'checked':'')+'> Chấm riêng từng test</label>'}</small><div>${button("Chạy thử","run")}${button(state.safeMode&&!local?"Nộp bài":"Nộp nhanh →","submit","primary")}</div></div>
    <div id="job-status" role="status" aria-live="polite"></div>
    <details class="custom-run" ${runResult?"open":""}><summary>Chạy với input tự nhập</summary><textarea id="custom-input" spellcheck="false" aria-label="Input chạy thử">${esc(customInput)}</textarea><div id="run-output">${renderRun()}</div></details>
    <div class="grading"><h3>Kết quả chấm <small>· ${q.tests.length} test</small></h3>${renderResult(q,r)}</div></section></div>
@@ -66,12 +66,13 @@
    ed.addEventListener("input",()=>{state.codes[currentKey()]=ed.value;save();updateLines();});
    ed.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const start=ed.selectionStart,end=ed.selectionEnd;ed.setRangeText("    ",start,end,"end");ed.dispatchEvent(new Event("input"));}});
    $("custom-input").oninput=e=>customInput=e.target.value;
+   if($("safe-mode"))$("safe-mode").onchange=e=>{state.safeMode=e.target.checked;save();renderExam();};
    timer();setBusy(busy);
  }
  function switchQ(i){if(busy||i<0||i>=4)return;qi=i;hint=false;runResult=null;customInput=qNow().tests[0].input;renderExam();}
  function setBusy(v){
    busy=v;document.querySelectorAll("[data-action],#home,#browse,#manage").forEach(el=>{if(el.tagName==="BUTTON")el.disabled=v||(el.dataset.action==="prev"&&qi===0);});
-   if($("editor"))$("editor").readOnly=v;if($("custom-input"))$("custom-input").disabled=v;
+   if($("editor"))$("editor").readOnly=v;if($("custom-input"))$("custom-input").disabled=v;if($("safe-mode"))$("safe-mode").disabled=v;
  }
  async function judge(graded){
    if(busy)return;
@@ -80,7 +81,7 @@
    setBusy(true);$("job-status").textContent="Đang kết nối trình chấm…";$("job-status").className="working";
    try{
      const inputs=graded?q.tests.map(t=>t.input):[customInput];
-     const rs=await C.run(code,inputs,(done,n)=>{const el=$("job-status");if(el)el.textContent=done===0?`Đang kiểm tra biên dịch · 0/${n} test`:`Đã hoàn thành ${done}/${n} test…`;});
+     const rs=await C.run(code,inputs,(done,n,mode)=>{const el=$("job-status");if(el)el.textContent=`${mode==="batch"?"Chấm nhanh (gom test)":mode==="local"?"Chấm trên máy":"Chấm từng test"} · ${done}/${n} test`;},{fast:!state.safeMode,expected:graded?q.tests.map(t=>t.output):undefined});
      if(graded){state.results[k]=C.assess(q,rs);save();}else runResult=rs[0];
      setBusy(false);renderExam();
      $("job-status").textContent=graded?"Đã chấm xong.":"Đã chạy xong."; $("job-status").className="success-message";
@@ -142,7 +143,7 @@
  });
  async function init(){
    try{
-     const response=await fetch("./data/bank.json?v=2",{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);
+     const response=await fetch("./data/bank.json?v=3",{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);
      base=C.validate(await response.json());bank=base;
      if(state.custom){try{const c=C.validate(state.custom);const extraQ=c.questions.filter(q=>!base.questions.some(x=>x.id===q.id));const extraE=c.exams.filter(e=>!base.exams.some(x=>x.id===e.id));bank=C.validate({version:1,questions:[...base.questions,...extraQ],exams:[...base.exams,...extraE]});}catch{state.custom=null;save();}}
      showHome();setInterval(timer,500);

@@ -1,6 +1,6 @@
 # CodeLab — Ôn thi lập trình C++ cơ bản
 
-Website luyện đề tiếng Việt, 5 đề ban đầu (20 bài khác nhau, mỗi bài có 20 test).
+Website luyện đề tiếng Việt, 15 đề (60 bài khác nhau, mỗi bài có 20 test).
 Mỗi đề gồm 1 câu dễ (1,5 điểm), 1 câu trung bình (2,5 điểm), 2 câu khó (3 điểm/câu).
 Đề theo tình huống thực tế, sử dụng kiến thức C++ cơ bản: phép toán, điều kiện, vòng lặp, hàm, mảng, chuỗi, struct.
 
@@ -14,7 +14,7 @@ https://tranthanhphong0896407715-tech.github.io/onthiltcb-cpp/
 ## Chấm bài
 
 Trình duyệt gửi code và input tới Wandbox (https://wandbox.org/) để biên dịch, chạy C++17.
-Test đầu kiểm tra khả năng biên dịch, sau đó tối đa 4 test chạy đồng thời (không làm thay đổi thứ tự kết quả). Mỗi test vẫn được chạy riêng, điểm câu = điểm tối đa × số test đúng / tổng số test.
+Chế độ Nộp nhanh thử gom nhiều test vào một lần biên dịch trên GNU/Linux. Bộ chạy sử dụng một tiến trình con cho mỗi test để giữ riêng input/output và trạng thái chương trình. Nếu sandbox không hỗ trợ hoặc kết quả nhóm không đầy đủ, các test thiếu được chạy lại bằng chương trình gốc. Chọn Chấm riêng từng test để đối chiếu (tối đa 4 yêu cầu đồng thời). Điểm câu = điểm tối đa × số test đúng / tổng số test.
 So sánh từng token, bỏ qua khác biệt khoảng trắng; phân biệt chữ hoa/thường.
 AC: đúng; WA: sai output; CE: lỗi biên dịch; RE: lỗi thực thi; TLE: quá thời gian nếu dịch vụ báo timeout.
 Nếu dịch vụ không truy cập được, chương trình thông báo lỗi, không tạo điểm giả hoặc ghi đè kết quả cũ.
@@ -41,3 +41,5 @@ Giới hạn mỗi test 2 giây, biên dịch 15 giây. Dừng server bằng Ctr
 - Đồng hồ mặc định 90 phút, có thể đổi trước khi mở đề; hết giờ vẫn có thể tiếp tục vì đây là công cụ luyện tập.
 
 Bản cập nhật: 20 test/câu (400 test toàn bộ), gồm ca thường, ca biên và dữ liệu lớn. Code đã lưu vẫn được giữ; điểm từ bộ 6 test trước đây cần nộp lại với bộ test mới.
+
+Bản 3: 10 đề mới (40 bài, 800 test), nâng tổng lên 15 đề, 60 bài, 1.200 test; bổ sung mẫu 132, giải mã ngoặc lồng, đa thức, ngày ấm hơn, stack/queue bằng mảng, tìm kiếm, hai con trỏ, BFS và DP. Nộp nhanh là tối ưu phụ thuộc môi trường Wandbox; không bảo đảm tốc độ cố định.
