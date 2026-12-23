@@ -6,7 +6,7 @@ window.PracticeCore=(function core(){
    if(!b||!Array.isArray(b.questions)||!Array.isArray(b.exams)||!b.questions.length||!b.exams.length||b.questions.length>500||b.exams.length>500)throw Error("Ngân hàng không đúng cấu trúc.");
    const ids=new Set(), examIds=new Set();
    for(const q of b.questions){
-     if(!q||typeof q.id!=="string"||!q.id||ids.has(q.id)||!Object.hasOwn(levels,q.level)||!["title","desc","input","output"].every(k=>typeof q[k]==="string"&&q[k].trim())||!Array.isArray(q.tags)||q.tags.some(t=>typeof t!=="string")||!Array.isArray(q.tests)||q.tests.length<2||q.tests.length>12||q.tests.some(t=>!t||typeof t.input!=="string"||typeof t.output!=="string"||t.input.length>20000||t.output.length>20000))throw Error("Câu hỏi không hợp lệ: "+(q?.id||"?"));
+     if(!q||typeof q.id!=="string"||!q.id||ids.has(q.id)||!Object.hasOwn(levels,q.level)||!["title","desc","input","output"].every(k=>typeof q[k]==="string"&&q[k].trim())||!Array.isArray(q.tags)||q.tags.some(t=>typeof t!=="string")||!Array.isArray(q.tests)||q.tests.length<2||q.tests.length>20||q.tests.some(t=>!t||typeof t.input!=="string"||typeof t.output!=="string"||t.input.length>20000||t.output.length>20000))throw Error("Câu hỏi không hợp lệ: "+(q?.id||"?"));
      ids.add(q.id);
    }
    for(const e of b.exams){
@@ -23,7 +23,7 @@ window.PracticeCore=(function core(){
  const fmt=n=>Number(n.toFixed(2)).toLocaleString("vi-VN",{maximumFractionDigits:2});
  const fetchJSON=async(url,opt={},ms=50000)=>{
    const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),ms);
-   try { const r=await fetch(url,{...opt,signal:ctrl.signal}); if(!r.ok)throw Error("HTTP "+r.status); return await r.json(); }
+   try { const r=await fetch(url,{...opt,signal:ctrl.signal}); if(!r.ok)throw Error(r.status===429?"Dịch vụ đang giới hạn lượt chạy (HTTP 429). Hãy đợi một lát.":"HTTP "+r.status); return await r.json(); }
    catch(err){throw Error(err.name==="AbortError"?"Dịch vụ phản hồi quá lâu.":"Không kết nối được dịch vụ chấm: "+err.message);}
    finally{clearTimeout(tm);}
  };
@@ -62,17 +62,44 @@ window.PracticeCore=(function core(){
      if(!Array.isArray(d.results)||d.results.length!==inputs.length)throw Error("Máy chấm local trả kết quả thiếu.");
      return d.results;
    }
-   const results=[];
-   for(let i=0;i<inputs.length;i++){
-     onProgress?.(i,inputs.length);
-     const res=await onlineRun(code,inputs[i]);
-     results.push(res);
-     if(res.status==="CE"){while(results.length<inputs.length)results.push({...res});break;}
+   // First test checks compilation before making any more requests.
+   // Remaining tests are independent, with a maximum of four active requests.
+   // Keep results at their original test index even if responses arrive out of order.
+   const total=inputs.length;
+   if(!total||total>20)throw Error("Số lượng test không hợp lệ.");
+   const results=new Array(total);
+   let done=0;
+   onProgress?.(done,total);
+   const first=await onlineRun(code,inputs[0]);
+   results[0]=first;
+   if(first.status==="CE"){
+     results.fill(first);
+     onProgress?.(total,total);
+     return results;
    }
+   onProgress?.(++done,total);
+   let next=1, failure=null;
+   async function worker(){
+     while(!failure&&next<total){
+       const i=next++;
+       try{
+         results[i]=await onlineRun(code,inputs[i]);
+         onProgress?.(++done,total);
+       }catch(err){
+         // Do not schedule more calls after a network/rate-limit failure.
+         // Let existing calls settle before re-enabling the submission button.
+         if(!failure)failure=err;
+       }
+     }
+   }
+   await Promise.all(Array.from({length:Math.min(4,total-1)},()=>worker()));
+   if(failure)throw failure;
    return results;
  }
  function assess(q,results){
-   const tests=results.map((r,i)=>({...r,status:r.status==="OK"?(normalize(r.output)===normalize(q.tests[i].output)?"AC":"WA"):r.status}));
+   if(results.length!==q.tests.length)throw Error("Kết quả chấm thiếu test.");
+   const limit=s=>String(s??"").length>16000?String(s).slice(0,16000)+"\n[… đã rút gọn phần hiển thị …]":String(s??"");
+   const tests=results.map((r,i)=>({status:r.status==="OK"?(normalize(r.output)===normalize(q.tests[i].output)?"AC":"WA"):r.status,output:limit(r.output),stderr:limit(r.stderr)}));
    const passed=tests.filter(t=>t.status==="AC").length;
    return {tests,passed,total:tests.length,score:levels[q.level].points*passed/tests.length,date:Date.now()};
  }

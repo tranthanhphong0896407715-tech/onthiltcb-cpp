@@ -117,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(size))
             code, inputs = payload["code"], payload["inputs"]
             if (not isinstance(code, str) or not 0 < len(code) <= 100_000
-                    or not isinstance(inputs, list) or not 1 <= len(inputs) <= 12
+                    or not isinstance(inputs, list) or not 1 <= len(inputs) <= 20
                     or any(not isinstance(i, str) or len(i) > 20_000 for i in inputs)):
                 raise ValueError("Dữ liệu chấm không hợp lệ.")
             self.send_json(200, {"results": judge(code, inputs)})

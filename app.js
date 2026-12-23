@@ -12,7 +12,7 @@
  const qNow=()=>question(exam.questions[qi]);
  const key=(e,index)=>e.id+"::"+e.questions[index];
  const currentKey=()=>key(exam,qi);
- const result=(e,i)=>state.results[key(e,i)];
+ const result=(e,i)=>{const saved=state.results[key(e,i)];return saved&&saved.total===question(e.questions[i]).tests.length?saved:null;};
  const score=e=>e.questions.reduce((s,id,i)=>s+(result(e,i)?.score||0),0);
  const ac=e=>e.questions.filter((id,i)=>{const r=result(e,i);return r&&r.passed===r.total;}).length;
  const attempted=e=>e.questions.filter((id,i)=>result(e,i)).length;
@@ -42,7 +42,7 @@
    $("clock").title=seconds<=0?"Hết thời gian mô phỏng; bạn vẫn có thể luyện tiếp.":"Đồng hồ luyện tập";
  }
  function renderResult(q,r){
-   if(!r)return `<div class="empty-result">Chưa nộp bài. Nhấn <b>Nộp bài</b> để kiểm tra tất cả test case.</div>`;
+   if(!r){const oldResult=state.results[currentKey()];return `<div class="empty-result">${oldResult?"Ngân hàng test đã cập nhật. Code cũ vẫn được lưu; hãy nộp lại để tính điểm theo bộ test mới.":"Chưa nộp bài. Nhấn <b>Nộp bài</b> để kiểm tra tất cả test case."}</div>`;}
    return `<div class="result-summary"><div><strong>${r.passed}/${r.total}</strong><small> test đúng</small></div><div><strong>${C.fmt(r.score)}/${C.fmt(C.levels[q.level].points)}</strong><small> điểm</small></div><span>${new Date(r.date).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</span></div>
    <div class="test-list">${r.tests.map((t,i)=>`<details ${t.status!=="AC"&&i===r.tests.findIndex(x=>x.status!=="AC")?"open":""}><summary><b>Test ${i+1}${i===0?" · Ví dụ":""}</b><span class="verdict ${esc(t.status)}">${esc(t.status)}</span></summary><div class="test-content"><div><label>Input</label><pre>${esc(q.tests[i].input)}</pre></div><div><label>Output mong đợi</label><pre>${esc(q.tests[i].output)}</pre></div><div><label>Output của bạn</label><pre>${esc(t.output||"(trống)")}</pre></div>${t.stderr?`<div><label>Thông báo trình biên dịch / thực thi</label><pre>${esc(t.stderr)}</pre></div>`:""}</div></details>`).join("")}</div>`;
  }
@@ -80,7 +80,7 @@
    setBusy(true);$("job-status").textContent="Đang kết nối trình chấm…";$("job-status").className="working";
    try{
      const inputs=graded?q.tests.map(t=>t.input):[customInput];
-     const rs=await C.run(code,inputs,(i,n)=>{const el=$("job-status");if(el)el.textContent=`Đang biên dịch và chạy test ${Math.min(i+1,n)}/${n}…`;});
+     const rs=await C.run(code,inputs,(done,n)=>{const el=$("job-status");if(el)el.textContent=done===0?`Đang kiểm tra biên dịch · 0/${n} test`:`Đã hoàn thành ${done}/${n} test…`;});
      if(graded){state.results[k]=C.assess(q,rs);save();}else runResult=rs[0];
      setBusy(false);renderExam();
      $("job-status").textContent=graded?"Đã chấm xong.":"Đã chạy xong."; $("job-status").className="success-message";
@@ -99,7 +99,7 @@
    bank={...bank,exams:[...bank.exams,e]};state.custom=bank;save();openExam(e);
  }
  function manage(){
-   if(busy)return;modal(`<h2>Quản lý ngân hàng đề</h2><p>Thêm đề mới bằng tệp JSON hoặc tạo tổ hợp từ các câu đã có. Các đề thêm trên đây chỉ lưu ở trình duyệt này. Muốn mọi người đều nhận đề mới, cập nhật tệp <code>data/bank.json</code> trên GitHub.</p><div class="modal-actions">${button("Tải ngân hàng JSON","export","primary")}${button("Nhập / thêm đề JSON","import")}${button("Tạo tổ hợp mới","generate")}</div><p class="muted">Tệp JSON có hai mảng <code>questions</code> và <code>exams</code>. Mỗi đề phải có 1 câu dễ, 1 trung bình, 2 khó. Mỗi câu có tối thiểu 2 test gồm input và output. ID mới không được trùng nội dung khác. Tải ngân hàng để xem cấu trúc mẫu.</p>`);
+   if(busy)return;modal(`<h2>Quản lý ngân hàng đề</h2><p>Thêm đề mới bằng tệp JSON hoặc tạo tổ hợp từ các câu đã có. Các đề thêm trên đây chỉ lưu ở trình duyệt này. Muốn mọi người đều nhận đề mới, cập nhật tệp <code>data/bank.json</code> trên GitHub.</p><div class="modal-actions">${button("Tải ngân hàng JSON","export","primary")}${button("Nhập / thêm đề JSON","import")}${button("Tạo tổ hợp mới","generate")}</div><p class="muted">Tệp JSON có hai mảng <code>questions</code> và <code>exams</code>. Mỗi đề phải có 1 câu dễ, 1 trung bình, 2 khó. Mỗi câu có 2–20 test gồm input và output. ID mới không được trùng nội dung khác. Tải ngân hàng để xem cấu trúc mẫu.</p>`);
  }
  function summary(){
    modal(`<h2>Kết quả ${esc(exam.title)}</h2><div class="summary-score">${C.fmt(score(exam))}<small>/10 điểm</small></div><div class="summary-list">${exam.questions.map((id,i)=>`<div><span>${i+1}. ${esc(question(id).title)}</span><b>${result(exam,i)?C.fmt(result(exam,i).score):"Chưa nộp"} / ${C.fmt(C.levels[question(id).level].points)}đ</b></div>`).join("")}</div><p>${ac(exam)}/4 câu đúng toàn bộ test. Bạn có thể quay lại sửa và nộp lại bất cứ lúc nào.</p>${button("Về ngân hàng đề","home","primary")}`);
@@ -142,7 +142,7 @@
  });
  async function init(){
    try{
-     const response=await fetch("./data/bank.json");if(!response.ok)throw Error("HTTP "+response.status);
+     const response=await fetch("./data/bank.json?v=2",{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);
      base=C.validate(await response.json());bank=base;
      if(state.custom){try{const c=C.validate(state.custom);const extraQ=c.questions.filter(q=>!base.questions.some(x=>x.id===q.id));const extraE=c.exams.filter(e=>!base.exams.some(x=>x.id===e.id));bank=C.validate({version:1,questions:[...base.questions,...extraQ],exams:[...base.exams,...extraE]});}catch{state.custom=null;save();}}
      showHome();setInterval(timer,500);
