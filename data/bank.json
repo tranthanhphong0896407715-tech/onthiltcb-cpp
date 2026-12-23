@@ -1,0 +1,978 @@
+{
+  "version": 1,
+  "exams": [
+    {
+      "id": "exam-1",
+      "title": "Đề 01",
+      "subtitle": "Ngày hội sinh viên",
+      "questions": [
+        "e1",
+        "m1",
+        "h1",
+        "h2"
+      ]
+    },
+    {
+      "id": "exam-2",
+      "title": "Đề 02",
+      "subtitle": "Quản lý & dịch vụ",
+      "questions": [
+        "e2",
+        "m2",
+        "h3",
+        "h4"
+      ]
+    },
+    {
+      "id": "exam-3",
+      "title": "Đề 03",
+      "subtitle": "Thư viện và cơ sở vật chất",
+      "questions": [
+        "e3",
+        "m3",
+        "h5",
+        "h6"
+      ]
+    },
+    {
+      "id": "exam-4",
+      "title": "Đề 04",
+      "subtitle": "Vận hành trường học",
+      "questions": [
+        "e4",
+        "m4",
+        "h7",
+        "h8"
+      ]
+    },
+    {
+      "id": "exam-5",
+      "title": "Đề 05",
+      "subtitle": "Thử thách tổng hợp",
+      "questions": [
+        "e5",
+        "m5",
+        "h9",
+        "h10"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "title": "Bãi giữ xe đại học",
+      "tags": [
+        "if-else",
+        "Phép toán"
+      ],
+      "desc": "Bãi xe của trường tính phí theo số giờ gửi nguyên. Xe máy (M): giờ đầu 5000 đồng, mỗi giờ tiếp theo 2000 đồng, tối đa 20000 đồng. Ô tô (C): giờ đầu 10000 đồng, mỗi giờ tiếp theo 5000 đồng, tối đa 50000 đồng. Nếu gửi 0 giờ thì phí bằng 0.",
+      "input": "Một dòng T H. T thuộc M, C; 0 ≤ H ≤ 24.",
+      "output": "Một số nguyên: số tiền phải trả.",
+      "hint": "Tách trường hợp H bằng 0, sau đó tính phí giờ đầu và các giờ tiếp theo; chặn mức tối đa.",
+      "tests": [
+        {
+          "input": "M 4\n",
+          "output": "11000\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "C 0\n",
+          "output": "0\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "M 1\n",
+          "output": "5000\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "C 24\n",
+          "output": "50000\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "M 20\n",
+          "output": "20000\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "C 3\n",
+          "output": "20000\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "title": "Hóa đơn điện phòng trọ",
+      "tags": [
+        "Phép toán",
+        "if-else"
+      ],
+      "desc": "Tiền điện tính theo bậc: 50 kWh đầu giá 1800 đồng/kWh, 50 kWh tiếp theo giá 2200 đồng/kWh, các kWh còn lại giá 3000 đồng/kWh. Không có phụ phí.",
+      "input": "Một số nguyên N (0 ≤ N ≤ 10000).",
+      "output": "Tổng tiền điện theo đồng.",
+      "hint": "Chia số kWh thành từng phần, không nhân toàn bộ số điện với giá của bậc cao nhất.",
+      "tests": [
+        {
+          "input": "120\n",
+          "output": "260000\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "0\n",
+          "output": "0\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "50\n",
+          "output": "90000\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "100\n",
+          "output": "200000\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "999\n",
+          "output": "2897000\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "51\n",
+          "output": "92200\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "title": "Thống kê khách thư viện",
+      "tags": [
+        "Vòng lặp",
+        "if-else"
+      ],
+      "desc": "Mỗi khách sử dụng phòng tự học trong một số phút. Khách ở từ 60 phút trở lên được tính là khách học dài. Tính số khách học dài và tổng số phút của riêng nhóm này.",
+      "input": "Dòng 1: N (1 ≤ N ≤ 100).\nDòng 2: N số nguyên từ 0 đến 600.",
+      "output": "Hai số: số khách học dài và tổng số phút.",
+      "hint": "Duyệt từng giá trị, chỉ tăng bộ đếm và cộng vào tổng khi đủ điều kiện.",
+      "tests": [
+        {
+          "input": "5\n30 60 120 15 59\n",
+          "output": "2 180\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1\n60\n",
+          "output": "1 60\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "3\n0 30 59\n",
+          "output": "0 0\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "4\n600 60 61 99\n",
+          "output": "4 820\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "6\n60 60 60 10 20 30\n",
+          "output": "3 180\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "1\n0\n",
+          "output": "0 0\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "title": "Mã dự thưởng hội xuân",
+      "tags": [
+        "Chuỗi",
+        "Vòng lặp"
+      ],
+      "desc": "Một mã dự thưởng là chuỗi chỉ gồm chữ số, có thể bắt đầu bằng 0. Ban tổ chức cần thống kê số chữ số chẵn, số chữ số lẻ và tổng giá trị các chữ số. Chữ số 0 được tính là chẵn.",
+      "input": "Một chuỗi S dài từ 1 đến 100 ký tự.",
+      "output": "Ba số: số chữ số chẵn, số chữ số lẻ, tổng chữ số.",
+      "hint": "Duyệt từng ký tự của chuỗi. Đổi ký tự chữ số thành số bằng S[i] - '0'.",
+      "tests": [
+        {
+          "input": "002753\n",
+          "output": "3 3 17\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "0\n",
+          "output": "1 0 0\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "13579\n",
+          "output": "0 5 25\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "24680\n",
+          "output": "5 0 20\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "99999999999999999999\n",
+          "output": "0 20 180\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n",
+          "output": "100 0 0\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "title": "Chuyến xe giao đồng phục",
+      "tags": [
+        "Chia nguyên",
+        "Phần dư"
+      ],
+      "desc": "Một xe chở tối đa C thùng đồng phục. Có N thùng cần giao. Mỗi chuyến xe tốn P đồng. Tính số chuyến tối thiểu và tổng chi phí. Khi N = 0, không cần chuyến nào.",
+      "input": "Một dòng N C P (0 ≤ N ≤ 100000; 1 ≤ C ≤ 1000; 1 ≤ P ≤ 100000).",
+      "output": "Số chuyến và tổng chi phí.",
+      "hint": "Dùng phép chia nguyên và phần dư. Chi phí lớn có thể vượt giới hạn int.",
+      "tests": [
+        {
+          "input": "13 5 20000\n",
+          "output": "3 60000\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "0 1 3\n",
+          "output": "0 0\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "12 4 10\n",
+          "output": "3 30\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "1 500 100000\n",
+          "output": "1 100000\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "100000 1 100000\n",
+          "output": "100000 10000000000\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "101 100 5\n",
+          "output": "2 10\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "title": "Cảnh báo nhiệt độ nhà kính",
+      "tags": [
+        "Mảng",
+        "Vòng lặp",
+        "Tìm đoạn"
+      ],
+      "desc": "Mỗi phút ghi nhận một nhiệt độ nguyên. Một đợt nóng là đoạn liên tiếp có nhiệt độ ≥ K. Tìm đoạn nóng dài nhất. Nếu nhiều đoạn dài bằng nhau, chọn đoạn bắt đầu sớm nhất. Nếu không có đoạn nào, in 0 0.",
+      "input": "Dòng 1: N K (1 ≤ N ≤ 1000; -50 ≤ K ≤ 100).\nDòng 2: N nhiệt độ (-50 đến 100).",
+      "output": "Hai số: độ dài và vị trí bắt đầu (đánh số từ 1).",
+      "hint": "Lưu độ dài đoạn đang xét và vị trí bắt đầu; khi gặp giá trị không đạt, đặt độ dài đoạn hiện tại về 0.",
+      "tests": [
+        {
+          "input": "8 30\n31 32 25 30 31 32 20 35\n",
+          "output": "3 4\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "4 9\n1 2 3 4\n",
+          "output": "0 0\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "5 0\n0 1 2 3 4\n",
+          "output": "5 1\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "7 5\n5 7 0 8 9 0 5\n",
+          "output": "2 1\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "1 -5\n-5\n",
+          "output": "1 1\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "6 20\n0 20 21 0 20 21\n",
+          "output": "2 2\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "title": "Chuẩn hóa thẻ sinh viên",
+      "tags": [
+        "Chuỗi",
+        "Hàm",
+        "getline"
+      ],
+      "desc": "Tên sinh viên có chữ hoa, chữ thường và khoảng trắng thừa. Chuẩn hóa: bỏ khoảng trắng ở đầu và cuối; giữa hai từ chỉ có một khoảng trắng; ký tự đầu mỗi từ viết hoa, các ký tự còn lại viết thường. Tên chỉ gồm chữ cái tiếng Anh và dấu cách, có ít nhất một chữ.",
+      "input": "Một dòng văn bản dài tối đa 200 ký tự.",
+      "output": "Tên đã chuẩn hóa.",
+      "hint": "Dùng getline để đọc cả dòng. Duyệt từng ký tự hoặc tách từ, dùng toupper/tolower phù hợp.",
+      "tests": [
+        {
+          "input": "   pHaM    tHI   mAI  \n",
+          "output": "Pham Thi Mai\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "A\n",
+          "output": "A\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "nGUYEN van an\n",
+          "output": "Nguyen Van An\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "  le   THI   hOA\n",
+          "output": "Le Thi Hoa\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "NGUYEN\n",
+          "output": "Nguyen\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "a    b    c\n",
+          "output": "A B C\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "title": "Kiểm tra mã thiết bị",
+      "tags": [
+        "Hàm",
+        "Số nguyên tố",
+        "Mảng"
+      ],
+      "desc": "Mỗi thiết bị có mã nguyên dương. Thống kê số thiết bị có mã là số nguyên tố và mã nguyên tố lớn nhất. Nếu không có mã nguyên tố, in 0 -1. Các thiết bị trùng mã vẫn tính riêng.",
+      "input": "Dòng 1: N (1 ≤ N ≤ 1000).\nDòng 2: N số nguyên từ 1 đến 1000000.",
+      "output": "Số lượng mã nguyên tố và mã nguyên tố lớn nhất.",
+      "hint": "Viết hàm bool kiểm tra số nguyên tố; số 1 không phải nguyên tố, chỉ thử ước đến căn bậc hai.",
+      "tests": [
+        {
+          "input": "6\n1 2 17 4 17 9\n",
+          "output": "3 17\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "3\n1 4 9\n",
+          "output": "0 -1\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "1\n2\n",
+          "output": "1 2\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "5\n97 101 99 121 2\n",
+          "output": "3 101\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "4\n49 1000000 3 25\n",
+          "output": "1 3\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "3\n999983 999999 1000000\n",
+          "output": "1 999983\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "title": "Mặt hàng được tìm kiếm nhiều nhất",
+      "tags": [
+        "Mảng chuỗi",
+        "Hai vòng lặp"
+      ],
+      "desc": "Cửa hàng ghi lại N mã hàng mà khách đã tìm kiếm. Tìm mã xuất hiện nhiều lần nhất. Nếu bằng nhau, chọn mã có lần xuất hiện đầu tiên sớm hơn trong dữ liệu nhập.",
+      "input": "Dòng 1: N (1 ≤ N ≤ 200).\nDòng 2: N mã, mỗi mã gồm 1–12 chữ cái in hoa hoặc chữ số.",
+      "output": "Mã hàng và số lần xuất hiện.",
+      "hint": "Dùng hai vòng lặp để đếm tần suất mỗi mã. Chỉ đổi kết quả nếu tần suất lớn hơn.",
+      "tests": [
+        {
+          "input": "7\nA B A C B B D\n",
+          "output": "B 3\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1\nSP1\n",
+          "output": "SP1 1\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "4\nX Y X Y\n",
+          "output": "X 2\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "5\nA B C D E\n",
+          "output": "A 1\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "6\nZ Z X X X Z\n",
+          "output": "Z 3\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "6\nA B C B C C\n",
+          "output": "C 3\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "title": "Bình chọn tiết mục văn nghệ",
+      "tags": [
+        "Mảng đếm",
+        "if-else"
+      ],
+      "desc": "Có N tiết mục đánh số từ 1 đến N. Mỗi phiếu ghi một số nguyên. Phiếu ngoài khoảng 1..N không hợp lệ. Tìm tiết mục có nhiều phiếu hợp lệ nhất, nếu bằng nhau chọn số thứ tự nhỏ nhất. Nếu không có phiếu hợp lệ, tiết mục 1 đứng đầu với 0 phiếu.",
+      "input": "Dòng 1: N M (1 ≤ N ≤ 100, 1 ≤ M ≤ 1000).\nDòng 2: M số nguyên từ -1000 đến 1000.",
+      "output": "Ba số: tiết mục đứng đầu, số phiếu của nó, số phiếu không hợp lệ.",
+      "hint": "Dùng mảng đếm, kiểm tra giới hạn trước khi truy cập.",
+      "tests": [
+        {
+          "input": "3 8\n1 2 2 3 2 0 4 1\n",
+          "output": "2 3 2\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "2 4\n0 3 -1 99\n",
+          "output": "1 0 4\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "4 4\n4 3 2 1\n",
+          "output": "1 1 0\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "1 3\n1 1 0\n",
+          "output": "1 2 1\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "3 6\n3 3 1 1 2 2\n",
+          "output": "1 2 0\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "100 3\n100 100 1\n",
+          "output": "100 2 0\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "title": "Kho vật tư hội trại",
+      "tags": [
+        "struct",
+        "Hàm",
+        "Mảng",
+        "Chuỗi"
+      ],
+      "desc": "Mỗi vật tư có mã riêng và số lượng tồn ban đầu. Xử lý M hoạt động theo thứ tự:\n• NHAP Ma K: bổ sung K đơn vị.\n• XUAT Ma K: lấy đúng K đơn vị khỏi kho, tăng tổng xuất của vật tư thêm K.\nMột hoạt động hợp lệ nếu mã tồn tại và K > 0; XUAT còn cần tồn kho ≥ K. Nếu sai, không đổi dữ liệu và tăng số lỗi.\nCuối ngày xác định vật tư được xuất nhiều nhất. Nếu bằng, chọn vật tư nhập trước.",
+      "input": "Dòng 1: N M (1 ≤ N ≤ 30, 1 ≤ M ≤ 300).\nN dòng Ma Ton (0 ≤ Ton ≤ 1000).\nM dòng Lenh Ma K (-10 ≤ K ≤ 1000), Lenh chỉ là NHAP hoặc XUAT. Mã có 1–12 ký tự chữ in hoa hoặc số.",
+      "output": "Dòng 1: số hoạt động sai.\nN dòng theo thứ tự nhập: Ma Ton TongXuat.\nDòng cuối: mã vật tư xuất nhiều nhất.",
+      "hint": "Struct lưu mã, tồn và tổng xuất. Viết hàm tìm mã, nhập, xuất; kiểm tra đủ điều kiện trước khi thay đổi.",
+      "tests": [
+        {
+          "input": "2 5\nA 5\nB 1\nXUAT A 3\nNHAP B 4\nXUAT B 5\nXUAT A 9\nNHAP Z 2\n",
+          "output": "2\nA 2 3\nB 0 5\nB\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 2\nK 0\nXUAT K 1\nNHAP K 0\n",
+          "output": "2\nK 0 0\nK\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "2 4\nA 4\nB 4\nXUAT B 4\nXUAT A 4\nNHAP A -1\nXUAT A 1\n",
+          "output": "2\nA 0 4\nB 0 4\nA\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 3\nA 1\nB 0\nNHAP B 1\nXUAT B 1\nXUAT A 1\n",
+          "output": "0\nA 0 1\nB 0 1\nA\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "3 4\nZ 0\nY 0\nX 0\nNHAP Y 8\nXUAT Y 8\nXUAT X 0\nNHAP Z 1\n",
+          "output": "1\nZ 1 0\nY 0 8\nX 0 0\nY\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "1 5\nS 10\nXUAT S 7\nXUAT S 5\nNHAP S 2\nXUAT S 5\nXUAT S 1\n",
+          "output": "2\nS 0 12\nS\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "title": "Robot giao hàng quanh khu chợ",
+      "tags": [
+        "struct",
+        "Mảng vòng tròn",
+        "Modulo"
+      ],
+      "desc": "N trạm đánh số 0..N-1 theo vòng tròn, mỗi trạm có mã và số kiện hàng chờ lấy. Robot ở trạm S, thực hiện Q lệnh D K C, đi K bước theo hướng R (chỉ số tăng) hoặc L (chỉ số giảm), sau đó lấy tối đa C kiện tại trạm dừng (nếu ít hơn C thì lấy hết). Chỉ lấy tại trạm dừng, kể cả khi K=0. Trạm có thể được ghé nhiều lần; số kiện đã lấy phải trừ khỏi tồn. Không tự lấy hàng trước lệnh đầu.",
+      "input": "Dòng 1: N S Q (1 ≤ N ≤ 100; 0 ≤ S < N; 1 ≤ Q ≤ 300).\nN dòng Ma Ton (0..1000), mã duy nhất 1–12 chữ hoa/số.\nQ dòng D K C (D là R hoặc L; 0 ≤ K ≤ 10⁹; 0 ≤ C ≤ 1000).",
+      "output": "Dòng 1: tổng kiện lấy, số trạm khác nhau đã lấy được ít nhất một kiện, mã trạm cuối.\nDòng 2: số kiện còn ở các trạm theo thứ tự ban đầu.",
+      "hint": "Rút gọn K bằng K % N; lưu dấu đã lấy hàng trong struct; tránh phần dư âm khi đi trái.",
+      "tests": [
+        {
+          "input": "4 3 4\nA 3\nB 5\nC 2\nD 0\nR 1 2\nL 3 4\nR 0 2\nL 1 9\n",
+          "output": "8 2 A\n0 0 2 0\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 0 3\nA 3\nL 1000000000 1\nR 0 5\nR 0 1\n",
+          "output": "3 1 A\n0\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "3 0 2\nA 0\nB 4\nC 3\nL 1 0\nR 2 2\n",
+          "output": "2 1 B\n0 2 3\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 1 2\nA 6\nB 0\nR 1 2\nL 2 2\n",
+          "output": "4 1 A\n2 0\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "3 1 3\nA 0\nB 0\nC 0\nR 0 1\nR 1000000000 3\nL 999999999 2\n",
+          "output": "0 0 C\n0 0 0\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "5 2 2\nA 2\nB 2\nC 2\nD 2\nE 2\nL 3 2\nR 0 2\n",
+          "output": "2 1 E\n2 2 2 2 0\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "title": "Giải bóng đá liên chi đoàn",
+      "tags": [
+        "struct",
+        "Hàm",
+        "Sắp xếp",
+        "Mảng"
+      ],
+      "desc": "N đội có mã riêng. Mỗi bản ghi trận đấu chứa A B X Y. Bản ghi hợp lệ khi hai mã tồn tại, hai đội khác nhau, tỉ số không âm và cặp đội chưa từng thi đấu hợp lệ (A-B và B-A là cùng cặp). Sai thì bỏ qua và tăng số lỗi.\nThắng 3 điểm, hòa 1, thua 0. Xếp hạng theo điểm giảm dần, hiệu số giảm dần, số bàn thắng giảm dần, cuối cùng theo chỉ số nhập ban đầu tăng dần.",
+      "input": "Dòng 1: N M (2 ≤ N ≤ 10, 1 ≤ M ≤ 100).\nN dòng mã đội duy nhất, 1–12 chữ hoa/số.\nM dòng A B X Y (-1 ≤ X,Y ≤ 20).",
+      "output": "Dòng 1: số bản ghi sai.\nN dòng theo thứ hạng: Ma PTS W D L GF GA GD.\nDòng cuối: mã vô địch.",
+      "hint": "Lưu mỗi đội bằng struct và một mảng đánh dấu cặp đã đấu. Viết hàm so sánh thứ hạng như bài bóng đá đã luyện.",
+      "tests": [
+        {
+          "input": "3 4\nA\nB\nC\nA B 2 1\nC A 1 1\nB C 3 0\nB A 1 0\n",
+          "output": "1\nA 4 1 1 0 3 2 1\nB 3 1 0 1 4 2 2\nC 1 0 1 1 1 4 -3\nA\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "2 2\nAA\nBB\nAA AA 1 0\nXX BB 1 1\n",
+          "output": "2\nAA 0 0 0 0 0 0 0\nBB 0 0 0 0 0 0 0\nAA\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "3 3\nC\nA\nB\nA B 0 0\nC A 0 0\nB C 0 0\n",
+          "output": "0\nC 2 0 2 0 0 0 0\nA 2 0 2 0 0 0 0\nB 2 0 2 0 0 0 0\nC\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "3 4\nA\nB\nC\nA B -1 2\nB A 1 0\nC B 2 0\nA C 3 0\n",
+          "output": "1\nA 3 1 0 1 3 1 2\nC 3 1 0 1 2 3 -1\nB 3 1 0 1 1 2 -1\nA\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "4 3\nA\nB\nC\nD\nB A 2 0\nC D 3 1\nA D 1 1\n",
+          "output": "0\nC 3 1 0 0 3 1 2\nB 3 1 0 0 2 0 2\nD 1 0 1 1 2 4 -2\nA 1 0 1 1 1 3 -2\nC\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "4 3\nX\nY\nZ\nW\nX Y 3 2\nZ W 2 1\nY X 4 0\n",
+          "output": "1\nX 3 1 0 0 3 2 1\nZ 3 1 0 0 2 1 1\nY 0 0 0 1 2 3 -1\nW 0 0 0 1 1 2 -1\nX\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "title": "Hàng chờ quầy đăng ký CLB",
+      "tags": [
+        "Mảng chuỗi",
+        "Hàm",
+        "Mô phỏng"
+      ],
+      "desc": "Ban đầu không có ai chờ. Xử lý các lệnh:\n• DEN Ma: thêm người vào cuối hàng, chỉ hợp lệ nếu mã chưa có trong hàng hiện tại.\n• HUY Ma: xóa người có mã đó khỏi hàng, chỉ hợp lệ nếu đang chờ.\n• GOI: phục vụ người đầu hàng, chỉ hợp lệ nếu hàng không rỗng, sau đó xóa người này.\nMột người đã rời hàng có thể quay lại. Lệnh sai không làm thay đổi hàng. Ghi nhận mã người được phục vụ theo thứ tự.",
+      "input": "Dòng 1: M (1 ≤ M ≤ 300).\nM dòng lệnh như mô tả, mã dài 1–12 chữ hoa/số.",
+      "output": "Dòng 1: số lần phục vụ thành công và số lệnh sai.\nDòng 2: danh sách người đã phục vụ, hoặc NONE.\nDòng 3: danh sách đang chờ từ đầu đến cuối, hoặc NONE.",
+      "hint": "Dùng mảng string; khi xóa tại vị trí bất kỳ, dời các phần tử phía sau sang trái.",
+      "tests": [
+        {
+          "input": "7\nDEN A\nDEN B\nDEN A\nHUY A\nGOI\nDEN C\nGOI\n",
+          "output": "2 1\nB C\nNONE\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "3\nGOI\nHUY X\nGOI\n",
+          "output": "0 3\nNONE\nNONE\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "5\nDEN A\nGOI\nDEN A\nDEN B\nGOI\n",
+          "output": "2 0\nA A\nB\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "4\nDEN A\nDEN B\nDEN C\nHUY B\n",
+          "output": "0 0\nNONE\nA C\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "6\nDEN A\nDEN B\nGOI\nHUY A\nHUY B\nDEN A\n",
+          "output": "1 1\nA\nA\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "8\nDEN A\nDEN B\nDEN C\nHUY B\nDEN B\nGOI\nGOI\nGOI\n",
+          "output": "3 0\nA C B\nNONE\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "title": "Mượn sách trong thư viện",
+      "tags": [
+        "struct",
+        "Mảng",
+        "Hàm",
+        "Chuỗi"
+      ],
+      "desc": "Có N sinh viên và B đầu sách, mỗi đầu sách có số bản ban đầu. Mỗi sinh viên được giữ tối đa 2 cuốn cùng lúc và không được giữ hai bản của cùng một đầu sách.\n• MUON SV Sach: cả hai mã phải tồn tại, đủ điều kiện giới hạn và còn ít nhất một bản.\n• TRA SV Sach: hai mã tồn tại và sinh viên đang giữ sách đó.\nLệnh hợp lệ cập nhật tồn kho và số sách đang giữ. Lệnh sai không thay đổi dữ liệu.",
+      "input": "Dòng 1: N B M (1 ≤ N,B ≤ 30; 1 ≤ M ≤ 300).\nN dòng mã SV; B dòng mã sách và số bản (0..100).\nM dòng lệnh. Các mã trong từng danh sách không trùng, dài 1–12 chữ hoa/số.",
+      "output": "Dòng 1: số lệnh sai.\nN dòng: MaSV SoSachDangGiu theo thứ tự nhập.\nB dòng: MaSach SoBanCon theo thứ tự nhập.",
+      "hint": "Dùng struct cho sinh viên và sách. Mảng bool theo sinh viên và đầu sách cho biết ai đang mượn gì.",
+      "tests": [
+        {
+          "input": "2 2 6\nA\nB\nS1 1\nS2 2\nMUON A S1\nMUON B S1\nMUON A S2\nTRA A S1\nMUON B S1\nTRA B S2\n",
+          "output": "2\nA 1\nB 1\nS1 0\nS2 1\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 3 5\nA\nX 1\nY 1\nZ 1\nMUON A X\nMUON A Y\nMUON A Z\nMUON A X\nTRA A Z\n",
+          "output": "3\nA 2\nX 0\nY 0\nZ 1\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "1 1 3\nA\nS 0\nMUON A S\nTRA A S\nMUON B S\n",
+          "output": "3\nA 0\nS 0\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 1 4\nA\nB\nS 2\nMUON A S\nMUON A S\nMUON B S\nTRA A S\n",
+          "output": "1\nA 0\nB 1\nS 1\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "2 2 5\nA\nB\nX 1\nY 1\nMUON A X\nTRA A X\nMUON B X\nMUON A Z\nTRA B X\n",
+          "output": "1\nA 0\nB 0\nX 1\nY 1\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "1 2 4\nA\nX 1\nY 1\nMUON A X\nTRA A X\nMUON A X\nMUON A Y\n",
+          "output": "0\nA 2\nX 0\nY 0\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "title": "Đặt chỗ hội trường",
+      "tags": [
+        "Mảng hai chiều",
+        "Hàm",
+        "Kiểm tra đoạn"
+      ],
+      "desc": "Hội trường có R hàng, mỗi hàng C ghế đánh số từ 1. Ban đầu tất cả ghế trống.\n• DAT H S K: đặt đúng K ghế liên tiếp ở hàng H, bắt đầu ở ghế S. Tất cả phải trống.\n• HUY H S K: hủy đúng K ghế của đoạn đã nêu. Tất cả phải đang được đặt.\nCả hai yêu cầu H và S trong giới hạn, K > 0, S+K-1 ≤ C. Nếu sai bất kỳ điều kiện nào, bỏ cả lệnh, tăng bộ đếm sai. Cuối cùng tìm hàng có đoạn ghế trống liên tiếp dài nhất, ưu tiên hàng nhỏ hơn khi bằng nhau. Nếu không có ghế trống, chọn hàng 1 với độ dài 0.",
+      "input": "Dòng 1: R C M (1 ≤ R,C ≤ 20; 1 ≤ M ≤ 300).\nM dòng Lenh H S K, giá trị số từ -10 đến 100.",
+      "output": "Dòng 1: số lệnh sai, tổng ghế trống.\nR dòng, mỗi dòng C số 0/1 (0 trống, 1 đặt).\nDòng cuối: số hàng tốt nhất và độ dài đoạn trống.",
+      "hint": "Kiểm tra toàn bộ đoạn trước khi cập nhật để tránh đặt hoặc hủy dở dang.",
+      "tests": [
+        {
+          "input": "2 5 5\nDAT 1 2 3\nDAT 1 4 2\nDAT 2 1 2\nHUY 1 3 2\nHUY 2 2 2\n",
+          "output": "2 7\n0 1 0 0 0\n1 1 0 0 0\n1 3\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 1 3\nDAT 1 1 1\nDAT 1 1 1\nHUY 1 1 1\n",
+          "output": "1 1\n0\n1 1\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "2 2 2\nDAT 1 1 2\nDAT 2 1 2\n",
+          "output": "0 0\n1 1\n1 1\n1 0\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 4 3\nDAT 1 0 2\nDAT 1 4 2\nHUY 2 1 0\n",
+          "output": "3 8\n0 0 0 0\n0 0 0 0\n1 4\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "3 4 3\nDAT 1 2 1\nDAT 2 1 1\nDAT 3 4 1\n",
+          "output": "0 9\n0 1 0 0\n1 0 0 0\n0 0 0 1\n2 3\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "3 3 4\nDAT 1 1 3\nDAT 3 1 1\nHUY 3 1 1\nHUY 1 2 1\n",
+          "output": "0 7\n1 0 1\n0 0 0\n0 0 0\n2 3\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "title": "Điều phối xe buýt ngày hội",
+      "tags": [
+        "struct",
+        "Hàm",
+        "Mô phỏng"
+      ],
+      "desc": "Mỗi xe có mã, sức chứa và ban đầu không chở ai. Mỗi sự kiện Ma X L ghi nhận X khách muốn xuống và L khách muốn lên. Sự kiện hợp lệ nếu mã tồn tại, X,L ≥ 0 và X không vượt số khách hiện trên xe. Khách xuống trước, sau đó cho lên tối đa số chỗ còn trống; khách không lên được tính là bị từ chối. Theo dõi số đang trên xe, tổng khách đã lên, tổng khách bị từ chối. Xe tốt nhất có tổng khách đã lên lớn nhất, nếu bằng chọn xe nhập trước.",
+      "input": "Dòng 1: N M (1 ≤ N ≤ 30, 1 ≤ M ≤ 300).\nN dòng Ma SucChua (1..100), mã duy nhất 1–12 chữ hoa/số.\nM dòng Ma X L (-1..1000).",
+      "output": "Dòng 1: số sự kiện sai.\nN dòng: Ma DangCho TongLen TuChoi.\nDòng cuối: mã xe tốt nhất.",
+      "hint": "Tính số khách được lên sau khi cho khách xuống. Dùng giá trị nhỏ hơn giữa yêu cầu và chỗ trống.",
+      "tests": [
+        {
+          "input": "2 4\nA 5\nB 3\nA 0 7\nA 2 4\nB 0 3\nB 4 0\n",
+          "output": "1\nA 5 7 4\nB 3 3 0\nA\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 3\nX 1\nX 0 0\nX 0 3\nX 1 1\n",
+          "output": "0\nX 1 2 2\nX\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "2 3\nA 2\nB 2\nZ 0 2\nA 0 -1\nB 0 2\n",
+          "output": "2\nA 0 0 0\nB 2 2 0\nB\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 2\nB 4\nA 2\nA 0 2\nB 0 2\n",
+          "output": "0\nB 2 2 0\nA 2 2 0\nB\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "1 4\nX 2\nX 0 2\nX 2 4\nX 2 0\nX 1 0\n",
+          "output": "1\nX 0 4 2\nX\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "2 3\nA 100\nB 1\nA 0 1000\nB 0 1000\nA 100 0\n",
+          "output": "0\nA 0 100 900\nB 1 1 999\nA\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "title": "Ví điện tử căn tin",
+      "tags": [
+        "struct",
+        "Mảng",
+        "Lịch sử giao dịch"
+      ],
+      "desc": "Mỗi sinh viên có mã và số dư ban đầu. Xử lý M hoạt động, đánh số theo thứ tự từ 1.\n• NAP Ma K: mã tồn tại và K > 0, tăng số dư K.\n• MUA Ma K: mã tồn tại, K > 0, đủ số dư; trừ K và ghi nhận người mua, số tiền vào lịch sử giao dịch tại chỉ số hiện tại.\n• HOAN J: hoàn giao dịch MUA hợp lệ trước đó ở chỉ số J và chưa từng được hoàn. Tiền trả lại đúng người mua, không cần nhập mã SV. Mua bị từ chối không thể hoàn.\nLệnh sai không thay đổi dữ liệu và tăng số lỗi. Tổng chi tiêu thực tế bằng tổng mua hợp lệ trừ tổng hoàn.",
+      "input": "Dòng 1: N M (1 ≤ N ≤ 30, 1 ≤ M ≤ 300).\nN dòng Ma SoDu (0..1000000), mã duy nhất 1–12 chữ hoa/số.\nM dòng lệnh; K từ -10..1000000, J từ 0..301.",
+      "output": "Dòng 1: số lệnh sai và tổng chi tiêu thực tế tất cả SV.\nN dòng: Ma SoDu ChiTieu, đúng thứ tự nhập.",
+      "hint": "Dùng một struct cho tài khoản, một struct cho lịch sử mua. Đánh dấu giao dịch hợp lệ và đã hoàn hay chưa.",
+      "tests": [
+        {
+          "input": "2 6\nA 100\nB 200\nMUA A 40\nMUA B 250\nHOAN 1\nHOAN 1\nNAP B 50\nMUA B 100\n",
+          "output": "2 100\nA 100 0\nB 150 100\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 4\nA 0\nHOAN 1\nMUA A 1\nNAP A 50\nHOAN 2\n",
+          "output": "3 0\nA 50 0\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "1 5\nA 100\nMUA A 10\nNAP A 20\nMUA A 30\nHOAN 3\nHOAN 2\n",
+          "output": "1 10\nA 110 10\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 4\nA 4\nB 5\nMUA B 5\nMUA A 4\nHOAN 1\nHOAN 2\n",
+          "output": "0 0\nA 4 0\nB 5 0\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "1 4\nA 0\nNAP X 1\nNAP A 0\nMUA A -1\nHOAN 0\n",
+          "output": "4 0\nA 0 0\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "1 6\nA 100\nMUA A 100\nHOAN 1\nMUA A 100\nHOAN 3\nHOAN 1\nHOAN 6\n",
+          "output": "2 0\nA 100 0\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "title": "Robot cứu hộ trong mê cung",
+      "tags": [
+        "Mảng hai chiều",
+        "struct",
+        "Hàm"
+      ],
+      "desc": "Bản đồ R hàng, C cột chứa . (đường), # (vật cản) và G (gói cứu trợ). Robot bắt đầu ở ô đường (S,T), đánh số từ 1. Mỗi lệnh D K yêu cầu đi K bước theo U (hàng giảm), D (hàng tăng), L (cột giảm), R (cột tăng). Nếu bước kế tiếp ra ngoài bản đồ hoặc gặp #, robot dừng lệnh ngay và tăng số lệnh bị chặn thêm 1. Các bước đã đi vẫn có hiệu lực. Khi vào ô G, nhặt 1 gói và đổi ô thành dấu chấm. K=0 không di chuyển, không bị chặn.",
+      "input": "Dòng 1: R C Q (1 ≤ R,C ≤ 20; 1 ≤ Q ≤ 300).\nR dòng bản đồ, mỗi dòng C ký tự.\nDòng tiếp S T (vị trí đường hợp lệ).\nQ dòng D K (D thuộc U,D,L,R; 0 ≤ K ≤ 1000).",
+      "output": "Dòng 1: hàng cuối, cột cuối, số gói nhặt, số lệnh bị chặn.\nR dòng bản đồ sau khi thực hiện.",
+      "hint": "Viết hàm đi một bước, kiểm tra giới hạn trước khi truy cập mảng; mỗi lệnh tăng lỗi tối đa một lần.",
+      "tests": [
+        {
+          "input": "3 4 5\n.G#.\n..G.\n....\n1 1\nR 3\nD 1\nR 2\nU 1\nL 1\n",
+          "output": "1 4 2 2\n..#.\n....\n....\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 1 3\n.\n1 1\nR 0\nU 1\nL 3\n",
+          "output": "1 1 0 2\n.\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "2 3 4\n.G.\n.G.\n1 1\nR 1\nD 1\nU 1\nD 1\n",
+          "output": "2 2 2 0\n...\n...\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 2 2\n.#\n##\n1 1\nR 1000\nD 1\n",
+          "output": "1 1 0 2\n.#\n##\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "3 3 4\n...\n.G.\n.G.\n1 2\nD 2\nU 2\nU 1\nR 1\n",
+          "output": "1 3 2 1\n...\n...\n...\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "2 5 2\n.GG#.\n.....\n1 1\nR 10\nD 0\n",
+          "output": "1 3 2 1\n...#.\n.....\n",
+          "label": "Test 6"
+        }
+      ]
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "title": "Đăng ký workshop kỹ năng",
+      "tags": [
+        "Mảng chuỗi",
+        "Hàm",
+        "Mô phỏng"
+      ],
+      "desc": "Workshop có C chỗ. Ban đầu danh sách tham gia và hàng chờ đều rỗng. Có N mã sinh viên được phép đăng ký.\n• DK Ma: mã tồn tại và chưa nằm trong danh sách tham gia hoặc chờ. Nếu còn chỗ, thêm vào cuối danh sách tham gia; nếu đầy, thêm cuối hàng chờ.\n• HUY Ma: mã đang tham gia hoặc đang chờ. Xóa mã khỏi danh sách tương ứng. Nếu xóa một người tham gia và có hàng chờ, người đầu hàng chờ lập tức được chuyển vào cuối danh sách tham gia.\nLệnh sai không đổi dữ liệu. Người đã hủy có thể đăng ký lại.",
+      "input": "Dòng 1: N C M (1 ≤ C ≤ N ≤ 50; 1 ≤ M ≤ 300).\nN dòng mã sinh viên khác nhau, 1–12 chữ hoa/số.\nM dòng DK Ma hoặc HUY Ma.",
+      "output": "Dòng 1: số lệnh sai, số người tham gia, số người chờ.\nDòng 2: mã tham gia theo thứ tự hiện tại hoặc NONE.\nDòng 3: mã chờ theo thứ tự hiện tại hoặc NONE.",
+      "hint": "Dùng hai mảng chuỗi, tìm kiếm và xóa bằng vòng lặp. Sau khi hủy người tham gia, đưa người chờ đầu tiên vào.",
+      "tests": [
+        {
+          "input": "4 2 6\nA\nB\nC\nD\nDK A\nDK B\nDK C\nDK D\nHUY A\nHUY D\n",
+          "output": "0 2 0\nB C\nNONE\n",
+          "label": "Ví dụ"
+        },
+        {
+          "input": "1 1 4\nA\nHUY A\nDK X\nDK A\nDK A\n",
+          "output": "3 1 0\nA\nNONE\n",
+          "label": "Test 2"
+        },
+        {
+          "input": "3 1 6\nA\nB\nC\nDK A\nDK B\nDK C\nHUY B\nHUY A\nDK A\n",
+          "output": "0 1 1\nC\nA\n",
+          "label": "Test 3"
+        },
+        {
+          "input": "2 2 3\nA\nB\nDK A\nHUY A\nDK B\n",
+          "output": "0 1 0\nB\nNONE\n",
+          "label": "Test 4"
+        },
+        {
+          "input": "4 1 7\nA\nB\nC\nD\nDK D\nDK C\nDK B\nDK A\nHUY D\nHUY C\nHUY B\n",
+          "output": "0 1 0\nA\nNONE\n",
+          "label": "Test 5"
+        },
+        {
+          "input": "3 2 5\nA\nB\nC\nDK B\nDK C\nDK A\nHUY B\nDK B\n",
+          "output": "0 2 1\nC A\nB\n",
+          "label": "Test 6"
+        }
+      ]
+    }
+  ]
+}

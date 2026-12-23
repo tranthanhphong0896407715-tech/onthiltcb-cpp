@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Luyện thi lập trình C++ cơ bản với đề thực tế và test case tự động.">
+<title>Ôn thi C++ | CodeLab</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./core.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" id="home"><span class="brand-icon">C<span>++</span></span><span>CodeLab <small>ÔN THI LẬP TRÌNH</small></span></a>
+  <nav><button id="browse" class="nav-button">Ngân hàng đề</button><button id="manage" class="nav-button">Quản lý đề</button></nav>
+  <span class="top-label" id="judge-label">C++17</span>
+</header>
+<main id="app"><div class="loading">Đang tải ngân hàng đề…</div></main>
+<footer><span>CodeLab · Luyện tập C++ cơ bản</span><a href="https://github.com/tranthanhphong0896407715-tech/onthiltcb-cpp" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a></footer>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<dialog id="modal"><div id="modal-content"></div><button class="button secondary" id="modal-close">Đóng</button></dialog>
+</body>
+</html>
