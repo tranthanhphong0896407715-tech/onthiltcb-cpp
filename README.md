@@ -2,7 +2,7 @@
 
 Website luyện đề tiếng Việt, 15 đề (60 bài khác nhau, mỗi bài có 20 test).
 Mỗi đề gồm 1 câu dễ (1,5 điểm), 1 câu trung bình (2,5 điểm), 2 câu khó (3 điểm/câu).
-Đề theo tình huống thực tế, sử dụng kiến thức C++ cơ bản: phép toán, điều kiện, vòng lặp, hàm, mảng, chuỗi, struct.
+Đề theo tình huống thực tế, sử dụng kiến thức C++ cơ bản: nhập xuất, phép toán, if-else, vòng lặp, hàm, mảng, chuỗi, struct. Câu khó kết hợp các kiến thức này; không yêu cầu giải thuật hoặc cấu trúc dữ liệu ngoài phạm vi.
 
 ## Đưa lên mạng
 
@@ -42,4 +42,4 @@ Giới hạn mỗi test 2 giây, biên dịch 15 giây. Dừng server bằng Ctr
 
 Bản cập nhật: 20 test/câu (400 test toàn bộ), gồm ca thường, ca biên và dữ liệu lớn. Code đã lưu vẫn được giữ; điểm từ bộ 6 test trước đây cần nộp lại với bộ test mới.
 
-Bản 3: 10 đề mới (40 bài, 800 test), nâng tổng lên 15 đề, 60 bài, 1.200 test; bổ sung mẫu 132, giải mã ngoặc lồng, đa thức, ngày ấm hơn, stack/queue bằng mảng, tìm kiếm, hai con trỏ, BFS và DP. Nộp nhanh là tối ưu phụ thuộc môi trường Wandbox; không bảo đảm tốc độ cố định.
+Bản 4: Giữ 15 đề, 60 bài, 1.200 test. Viết lại hoặc giảm giới hạn dữ liệu của 17 câu để có thể làm bằng C++ cơ bản tới struct. Câu thay đề có ID mới nên phải làm lại; code và điểm các câu không đổi vẫn được giữ. Nộp nhanh giữ nguyên, phụ thuộc môi trường Wandbox; không bảo đảm tốc độ cố định.
