@@ -5,6 +5,8 @@
  const read=key=>{try{return JSON.parse(localStorage.getItem(key)||"null");}catch{return null;}};
  const current=read(KEY), legacy=read(LEGACY_KEY), old=current||{}, state={codes:old.codes||{},results:old.results||{},clocks:old.clocks||{},custom:old.custom||null,minutes:old.minutes||legacy?.minutes||90,safeMode:current?!!old.safeMode:!!legacy?.safeMode};
  let bank,base,exam=null,qi=0,busy=false,hint=false,customInput="",runResult=null,view="home";
+ const editorViews=new Map();
+ function rememberEditor(){const ed=$("editor");if(ed?.dataset?.editingKey)editorViews.set(ed.dataset.editingKey,{start:ed.selectionStart,end:ed.selectionEnd,top:ed.scrollTop,left:ed.scrollLeft});}
  const local=(location.hostname==="localhost"||location.hostname==="127.0.0.1")&&new URLSearchParams(location.search).get("judge")==="local";
  $("judge-label").textContent=local?"C++17 · Local":"C++17 · Online";
  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn(e);}}
@@ -21,7 +23,7 @@
  function download(name,content,type="text/plain;charset=utf-8"){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  function modal(html){$("modal-content").innerHTML=html;$("modal").showModal();}
  function showHome(){
-   if(busy)return;view="home";exam=null;hint=false;runResult=null;
+   if(busy)return;rememberEditor();view="home";exam=null;hint=false;runResult=null;
    const solved=bank.exams.reduce((s,e)=>s+ac(e),0), total=bank.exams.reduce((s,e)=>s+e.questions.length,0), finished=bank.exams.filter(e=>ac(e)===e.questions.length).length;
    main.innerHTML=`<section class="home-hero"><div><div class="eyebrow">LUYỆN THI LẬP TRÌNH CƠ BẢN</div><h1>Thực chiến C++<br><span>sẵn sàng vào phòng thi.</span></h1><p>Luyện đúng cấu trúc cuối kỳ: 3 câu, 10 điểm. Các tình huống thực tế chỉ dùng nhập xuất, tính toán, if-else, vòng lặp, hàm, mảng, chuỗi và struct.</p><div class="actions">${button("Bắt đầu luyện tập →","start","primary")}${button("Tạo đề từ ngân hàng","generate")}</div></div><div class="hero-panel"><div class="hero-panel-top"><span>Tiến độ của bạn</span><span class="status-dot">●</span></div><strong>${solved}<small> / ${total}</small></strong><p>Câu đạt điểm tối đa</p><div class="progress"><i style="width:${solved/total*100}%"></i></div><div class="mini-stats"><div><b>${bank.exams.length}</b>Đề luyện tập</div><div><b>${bank.questions.length}</b>Câu khác nhau</div><div><b>${finished}</b>Đề hoàn thành</div></div></div></section>
    <section class="section-heading"><div><h2>Chọn đề luyện tập</h2><p>Câu 1: Cơ bản (4đ) · Câu 2: Mảng (4đ) · Câu 3: Struct (2đ)</p></div><label class="minutes">Thời gian <select id="minutes">${[45,60,90,120,150].map(m=>`<option value="${m}" ${state.minutes===m?"selected":""}>${m} phút</option>`).join("")}</select></label></section>
@@ -51,20 +53,35 @@
    return `<span class="verdict ${runResult.status==="OK"?"AC":esc(runResult.status)}">${runResult.status==="OK"?"Đã chạy":esc(runResult.status)}</span><pre>${esc(runResult.output||"(không có output)")}</pre>${runResult.stderr?`<pre>${esc(runResult.stderr)}</pre>`:""}`;
  }
  function renderExam(){
+   rememberEditor();
    const q=qNow(),r=result(exam,qi);
    main.innerHTML=`<section class="exam-header"><div class="exam-heading"><button class="back" data-action="home">← Tất cả đề</button><h1>${esc(exam.title)} <span>· ${esc(exam.subtitle||"Luyện tập")}</span></h1><p>${ac(exam)}/${exam.questions.length} câu đạt tối đa · Điểm lần nộp gần nhất: <b>${C.fmt(score(exam))}/10</b></p></div><div class="timer"><span>THỜI GIAN CÒN LẠI</span><strong id="clock">--:--:--</strong><button data-action="restart-clock" class="link-mini">Đặt lại</button></div></section>
    <nav class="question-nav">${exam.questions.map((id,i)=>{const x=question(id),a=result(exam,i);return `<button data-action="question" data-index="${i}" class="question-tab ${i===qi?"active":""}"><span class="q-number">${i+1}</span><span><b>${esc(x.title)}</b><small>${C.levels[x.level].label} · ${C.fmt(C.levels[x.level].points)}đ</small></span>${a?`<em class="${a.passed===a.total?"ok":"partial"}">${C.fmt(a.score)}đ</em>`:""}</button>`;}).join("")}</nav>
    <div class="workspace"><article class="statement panel"><div class="panel-title"><span>ĐỀ BÀI</span>${pill(q.level)}</div><h2>${esc(q.title)}</h2><div class="tags">${q.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="body-text">${esc(q.desc)}</div>${q.level==="hard"?'<div class="requirement">Câu 3: bắt buộc dùng mảng struct. Web kiểm tra có khai báo struct cơ bản, sau đó chấm kết quả input/output.</div>':""}<h3>Input</h3><div class="body-text">${esc(q.input)}</div><h3>Output</h3><div class="body-text">${esc(q.output)}</div><h3>Ví dụ</h3><div class="sample"><div><div class="sample-label">INPUT <button data-action="copy-input">Sao chép</button></div><pre>${esc(q.tests[0].input)}</pre></div><div><div class="sample-label">OUTPUT</div><pre>${esc(q.tests[0].output)}</pre></div></div><button class="hint-button" data-action="hint">${hint?"▾ Ẩn gợi ý":"▸ Xem gợi ý tư duy"}</button>${hint?`<div class="hint">${esc(q.hint||"Hãy tách dữ liệu, xử lý từng trường hợp và thử các giá trị biên.")}</div>`:""}</article>
-   <section class="coding panel"><div class="panel-title editor-title"><span>TRÌNH SOẠN THẢO</span><span class="language">C++17</span></div><div class="editor-toolbar"><span>main.cpp</span><div><button data-action="download-code">Tải code</button><button data-action="reset-code">Đặt lại</button></div></div><textarea id="editor" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code C++" placeholder="Viết chương trình C++ ở đây"></textarea><div class="editor-bottom"><span id="editor-status">Tự động lưu trên trình duyệt</span><span id="lines">1 dòng</span></div><div class="submit-bar"><small>${local?"Chấm trên máy của bạn":'<label title="Biên dịch riêng từng test, dùng khi cần đối chiếu kết quả"><input type="checkbox" id="safe-mode" '+(state.safeMode?'checked':'')+'> Chấm riêng từng test</label>'}</small><div>${button("Chạy thử","run")}${button(state.safeMode&&!local?"Nộp bài":"Nộp nhanh →","submit","primary")}</div></div>
+   <section class="coding panel"><div class="panel-title editor-title"><span>TRÌNH SOẠN THẢO</span><span class="language">C++17</span></div><div class="editor-toolbar"><span class="editor-file"><span class="editor-file-mark">C++</span> main.cpp</span><div class="editor-file-actions"><button data-action="download-code">Tải code</button><button data-action="reset-code">Đặt lại</button></div></div><div class="cpp-controls"><button type="button" id="cpp-suggest" aria-pressed="true" title="Bật/tắt đề xuất tự động">Gợi ý: bật</button><span class="cpp-size"><button type="button" id="cpp-font-down" aria-label="Giảm cỡ chữ">A−</button><span id="cpp-font-size">14px</span><button type="button" id="cpp-font-up" aria-label="Tăng cỡ chữ">A+</button></span><span class="cpp-shortcut" title="Ctrl + Space mở gợi ý; Tab / Shift + Tab thụt dòng; Esc đóng gợi ý">Ctrl + Space · Gợi ý</span></div><div class="cpp-editor" id="cpp-shell"><div class="cpp-gutter" aria-hidden="true"><div class="cpp-gutter-inner"></div></div><div class="cpp-surface"><pre class="cpp-highlight" aria-hidden="true"><code></code></pre><textarea id="editor" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Code C++" aria-autocomplete="list" aria-controls="cpp-completion" placeholder="Viết chương trình C++ ở đây"></textarea></div><div class="cpp-complete" id="cpp-completion" role="listbox" aria-label="Gợi ý C++" hidden></div></div><div class="editor-bottom"><span id="editor-status">Tự động lưu trên trình duyệt</span><span id="lines">1 dòng · Cột 1</span></div><div class="submit-bar"><small>${local?"Chấm trên máy của bạn":'<label title="Biên dịch riêng từng test, dùng khi cần đối chiếu kết quả"><input type="checkbox" id="safe-mode" '+(state.safeMode?'checked':'')+'> Chấm riêng từng test</label>'}</small><div>${button("Chạy thử","run")}${button(state.safeMode&&!local?"Nộp bài":"Nộp nhanh →","submit","primary")}</div></div>
    <div id="job-status" role="status" aria-live="polite"></div>
    <details class="custom-run" ${runResult?"open":""}><summary>Chạy với input tự nhập</summary><textarea id="custom-input" spellcheck="false" aria-label="Input chạy thử">${esc(customInput)}</textarea><div id="run-output">${renderRun()}</div></details>
    <div class="grading"><h3>Kết quả chấm <small>· ${q.tests.length} test</small></h3>${renderResult(q,r)}</div></section></div>
    <div class="bottom-nav">${button("← Câu trước","prev","secondary",qi===0?"disabled":"")}${button(qi===exam.questions.length-1?"Tổng kết đề":"Câu tiếp →",qi===exam.questions.length-1?"summary":"next","primary")}</div>`;
    const ed=$("editor");ed.value=state.codes[currentKey()]??C.starter;
-   const updateLines=()=>{$("lines").textContent=ed.value.split("\n").length+" dòng";};
-   updateLines();
-   ed.addEventListener("input",()=>{state.codes[currentKey()]=ed.value;save();updateLines();});
-   ed.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const start=ed.selectionStart,end=ed.selectionEnd;ed.setRangeText("    ",start,end,"end");ed.dispatchEvent(new Event("input"));}});
+   const editingKey=currentKey();ed.dataset.editingKey=editingKey;
+   const prior=editorViews.get(editingKey);
+   if(prior){ed.setSelectionRange(Math.min(prior.start,ed.value.length),Math.min(prior.end,ed.value.length));ed.scrollTop=prior.top;ed.scrollLeft=prior.left;}
+   else if(state.codes[editingKey]===undefined||state.codes[editingKey]===C.starter){const blank=ed.value.indexOf("\n    \n");if(blank!==-1)ed.setSelectionRange(blank+5,blank+5);}
+   const saveCode=value=>{state.codes[editingKey]=value;save();};
+   const setPosition=(total,line,col)=>{$("lines").textContent="Dòng "+line+", cột "+col+" · "+total+" dòng";};
+   if(window.CppEditor){
+     try{window.CppEditor.mount(ed,{change:saveCode,status:setPosition});}
+     catch(e){console.warn("Không khởi động được trình soạn thảo nâng cao",e);initPlainEditor();}
+   }else initPlainEditor();
+   function initPlainEditor(){
+     $("cpp-shell").classList.remove("is-enhanced");
+     document.querySelector(".cpp-controls").hidden=true;
+     const updateLines=()=>{$("lines").textContent=ed.value.split("\n").length+" dòng";};
+     updateLines();
+     ed.addEventListener("input",()=>{saveCode(ed.value);updateLines();});
+     ed.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ed.setRangeText("    ",ed.selectionStart,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input"));}});
+   }
    $("custom-input").oninput=e=>customInput=e.target.value;
    if($("safe-mode"))$("safe-mode").onchange=e=>{state.safeMode=e.target.checked;save();renderExam();};
    timer();setBusy(busy);
@@ -139,7 +156,7 @@
      case "hint":hint=!hint;renderExam();break;
      case "copy-input":try{await navigator.clipboard.writeText(qNow().tests[0].input);el.textContent="Đã sao chép";}catch{customInput=qNow().tests[0].input;$("custom-input").value=customInput;document.querySelector(".custom-run").open=true;}break;
      case "download-code":download(qNow().id+".cpp",$("editor").value);break;
-     case "reset-code":if(confirm("Xóa code đang viết ở câu này? Kết quả lần chấm trước vẫn được giữ.")){state.codes[currentKey()]=C.starter;save();renderExam();}break;
+     case "reset-code":if(confirm("Xóa code đang viết ở câu này? Kết quả lần chấm trước vẫn được giữ.")){state.codes[currentKey()]=C.starter;editorViews.delete(currentKey());delete $("editor").dataset.editingKey;save();renderExam();}break;
      case "submit":judge(true);break;
      case "run":judge(false);break;
    }

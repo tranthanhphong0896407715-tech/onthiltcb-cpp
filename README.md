@@ -42,3 +42,8 @@ Giới hạn mỗi test 2 giây, biên dịch 15 giây. Dừng server bằng Ctr
 - Đồng hồ mặc định 90 phút, có thể đổi trước khi mở đề; hết giờ vẫn có thể tiếp tục vì đây là công cụ luyện tập.
 
 Bản 5: Đổi hẳn sang cấu trúc cuối kỳ 3 câu (4–4–2), 15 đề, 45 bài, 900 test. 36 câu mới và 9 câu giữ dữ liệu kiểm thử cũ, chọn lọc lại. Dữ liệu luyện tập bản 4 câu không bị xóa: lưu ở khóa localStorage cũ, có thể tải bản sao trong Quản lý đề; bài giữ nguyên dữ liệu test được chuyển bản nháp và kết quả hợp lệ nếu có, tính lại điểm theo thang mới. Đồng hồ và đề tổ hợp bắt đầu mới. Nộp nhanh giữ nguyên, phụ thuộc Wandbox.
+
+
+## Trình soạn thảo C++ (bản 6)
+
+Trình soạn thảo tích hợp chạy tại chỗ, không cần CDN. Có tô màu cú pháp C++, số dòng, vị trí con trỏ, tự thụt dòng khi Enter, tự đóng ngoặc, Tab/Shift+Tab để thụt/lùi dòng, xóa cặp ngoặc, gợi ý từ khóa/hàm thường dùng và tên trong code. Ctrl+Space mở gợi ý thủ công; dùng phím mũi tên, Tab hoặc Enter để chọn, Esc để đóng. Có thể tắt gợi ý tự động, đổi cỡ chữ, kéo mép dưới để đổi chiều cao. Gợi ý là gợi ý từ vựng và mẫu code cơ bản, không phải IntelliSense ngữ nghĩa đầy đủ. Bản nháp, đề và chức năng chấm giữ nguyên.

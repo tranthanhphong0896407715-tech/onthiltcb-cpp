@@ -5,3 +5,45 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .requirement{margin-top:14px;padding:10px 12px;border:1px solid #f2ccd2;border-radius:7px;background:#fff3f5;color:#913c4b;font-size:12px;line-height:1.6}
+
+/* Lightweight C++ editor. The textarea remains the real input and compilation source. */
+.editor-toolbar{min-height:39px;padding:6px 13px}
+.editor-file{display:flex;align-items:center;gap:8px;font-family:Consolas,monospace;font-size:12px;color:#e0e8f7}
+.editor-file-mark{display:inline-grid;place-items:center;border-radius:4px;background:#334d75;color:#b5d5ff;font:700 10px/1.6 Consolas,monospace;padding:2px 4px}
+.editor-file-actions{display:flex;align-items:center;gap:3px}
+.cpp-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:38px;background:#1d2a3f;border-top:1px solid #33425c;border-bottom:1px solid #36455f;padding:5px 12px;color:#c6d3e9;font-size:11px}
+.cpp-controls[hidden]{display:none}
+.cpp-controls button{font:inherit;color:#c6d3e9;border:1px solid #42536e;border-radius:5px;background:#25354e;padding:3px 7px;line-height:1.4;white-space:nowrap}
+.cpp-controls button:hover:not(:disabled){color:white;background:#304563}
+#cpp-suggest[aria-pressed=true]{color:#a1e5c6;border-color:#3f736a;background:#1f403d}
+.cpp-size{display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
+.cpp-size button{min-width:26px}
+.cpp-shortcut{margin-left:auto;color:#a1b0c8;font-size:10px;white-space:nowrap}
+.cpp-editor{--cpp-font:14px;--cpp-line:23px;--cpp-gutter:42px;position:relative;display:flex;width:100%;height:clamp(385px,48vh,640px);min-height:260px;max-height:88vh;background:#142137;overflow:hidden;resize:vertical;isolation:isolate}
+.cpp-gutter{display:none;width:var(--cpp-gutter);flex:none;overflow:hidden;background:#18263c;border-right:1px solid #283951;padding-top:14px;color:#899ab5;font:var(--cpp-font)/var(--cpp-line) "Cascadia Mono",Consolas,"Courier New",monospace;text-align:right;user-select:none}
+.is-enhanced .cpp-gutter{display:block}
+.cpp-gutter-inner>div{height:var(--cpp-line);padding-right:10px}
+.cpp-gutter-inner>div.active{color:#f0f5ff;background:#263953}
+.cpp-surface{min-width:0;flex:1;position:relative;overflow:hidden}
+.cpp-highlight,#editor{font-family:"Cascadia Mono",Consolas,"Courier New",monospace!important;font-size:var(--cpp-font);line-height:var(--cpp-line);font-weight:400;letter-spacing:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;tab-size:4;white-space:pre;overflow-wrap:normal;word-break:normal;text-align:left;padding:14px 15px;margin:0;border:0;border-radius:0}
+.cpp-highlight{display:none;position:absolute;inset:0;color:#e1e9f7;pointer-events:none;overflow:hidden}
+.is-enhanced .cpp-highlight{display:block}
+.cpp-highlight code{display:block;width:max-content;min-width:100%;font:inherit;line-height:inherit;white-space:pre;tab-size:4;letter-spacing:inherit;font-variant-ligatures:none}
+#editor{position:absolute;inset:0;width:100%;height:100%;min-height:0;resize:none;background:transparent;color:#e1e9f7;caret-color:#edf4ff;outline:0;overflow:auto;scrollbar-color:#52647e #19283e}
+.is-enhanced #editor{color:transparent;-webkit-text-fill-color:transparent}
+.is-enhanced #editor::placeholder{color:#8e9eb8;-webkit-text-fill-color:#8e9eb8}
+#editor::selection{background:#4976c76b}
+#editor:focus-visible{outline:0}
+.cpp-editor:focus-within{box-shadow:inset 0 0 0 1px #334f83}
+.cpp-keyword{color:#c9a4ff}.cpp-comment{color:#91b3a3}.cpp-string{color:#a7dca0}.cpp-number{color:#fab887}.cpp-directive{color:#7ed4ed}.cpp-builtin{color:#8fc9ff}.cpp-operator{color:#d3dced}
+.cpp-complete{position:absolute;z-index:4;width:min(320px,calc(100% - 10px));max-height:min(224px,75%);overflow:auto;overscroll-behavior:contain;background:#22324b;color:#e3ebf8;border:1px solid #526785;border-radius:7px;box-shadow:0 8px 24px #070e1f80;scrollbar-color:#5b6f89 #22324b}
+.cpp-complete[hidden]{display:none}
+.cpp-complete button{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:0;text-align:left;background:transparent;color:inherit;padding:5px 9px;font-size:12px;line-height:1.5;min-height:31px}
+.cpp-complete button.selected,.cpp-complete button:hover{background:#36537f}
+.cpp-suggest-icon{font:700 11px/1.3 Consolas,monospace;display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:4px;color:#acd2ff;background:#33486b}
+.cpp-suggest-name{font:13px/1.5 "Cascadia Mono",Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cpp-complete button small{font-size:10px;color:#b8c9e4;white-space:nowrap;margin-left:auto;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+.cpp-complete-footer{position:sticky;bottom:0;background:#1d2c42;color:#aabbd7;font-size:10px;padding:5px 9px;border-top:1px solid #425470;pointer-events:none}
+.editor-bottom{font-variant-numeric:tabular-nums;gap:8px}
+@media(max-width:760px){.cpp-editor{height:430px;max-height:75vh}.cpp-shortcut{display:none}.cpp-controls{gap:7px}.editor-bottom{font-size:10px}}
+@media(forced-colors:active){.cpp-highlight{visibility:hidden}.is-enhanced #editor{color:CanvasText;-webkit-text-fill-color:CanvasText;caret-color:CanvasText}}
