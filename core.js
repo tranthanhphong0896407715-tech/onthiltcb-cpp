@@ -1,21 +1,25 @@
 window.PracticeCore=(function core(){
- const levels={easy:{label:"Dễ",points:1.5},medium:{label:"Trung bình",points:2.5},hard:{label:"Khó",points:3}};
+ const levels={easy:{label:"Cơ bản",points:4},medium:{label:"Mảng",points:4},hard:{label:"Struct",points:2}};
  const starter='#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}\n';
  const normalize=s=>String(s??"").trim().split(/\s+/).join(" ");
  const validate=b=>{
-   if(!b||!Array.isArray(b.questions)||!Array.isArray(b.exams)||!b.questions.length||!b.exams.length||b.questions.length>500||b.exams.length>500)throw Error("Ngân hàng không đúng cấu trúc.");
+   if(!b||b.version!==2||!Array.isArray(b.questions)||!Array.isArray(b.exams)||!b.questions.length||!b.exams.length||b.questions.length>500||b.exams.length>500)throw Error("Ngân hàng không đúng cấu trúc.");
    const ids=new Set(), examIds=new Set();
    for(const q of b.questions){
      if(!q||typeof q.id!=="string"||!q.id||ids.has(q.id)||!Object.hasOwn(levels,q.level)||!["title","desc","input","output"].every(k=>typeof q[k]==="string"&&q[k].trim())||!Array.isArray(q.tags)||q.tags.some(t=>typeof t!=="string")||!Array.isArray(q.tests)||q.tests.length<2||q.tests.length>20||q.tests.some(t=>!t||typeof t.input!=="string"||typeof t.output!=="string"||t.input.length>20000||t.output.length>20000))throw Error("Câu hỏi không hợp lệ: "+(q?.id||"?"));
+     if(q.level==="medium"&&!q.tags.includes("Mảng"))throw Error("Câu 2 phải có nhãn Mảng: "+q.id);
+     if(q.level==="hard"&&(!q.tags.includes("Struct")||!q.tags.includes("Mảng")))throw Error("Câu 3 phải có nhãn Struct và Mảng: "+q.id);
      ids.add(q.id);
    }
    for(const e of b.exams){
-     if(!e||typeof e.id!=="string"||!e.id||examIds.has(e.id)||typeof e.title!=="string"||!Array.isArray(e.questions)||e.questions.length!==4||new Set(e.questions).size!==4||e.questions.some(id=>!ids.has(id)))throw Error("Đề không hợp lệ: "+(e?.id||"?"));
-     if(e.questions.map(id=>b.questions.find(q=>q.id===id).level).join(",")!=="easy,medium,hard,hard") throw Error("Mỗi đề cần đúng thứ tự Dễ, Trung bình, Khó, Khó.");
+     if(!e||typeof e.id!=="string"||!e.id||examIds.has(e.id)||typeof e.title!=="string"||!Array.isArray(e.questions)||e.questions.length!==3||new Set(e.questions).size!==3||e.questions.some(id=>!ids.has(id)))throw Error("Đề không hợp lệ: "+(e?.id||"?"));
+     if(e.questions.map(id=>b.questions.find(q=>q.id===id).level).join(",")!=="easy,medium,hard") throw Error("Mỗi đề cần đúng 3 câu theo thứ tự Cơ bản (4đ), Mảng (4đ), Struct (2đ).");
      examIds.add(e.id);
    }
    return b;
  };
+ // Basic declaration check for Câu 3; not a C++ parser or proof of semantic use.
+ const hasStructDefinition=code=>/\bstruct(?:\s+[^\s{};]+)?\s*\{/.test(String(code).replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g," "));
  const formatTime=seconds=>{
    const s=Math.max(0,Math.ceil(seconds));
    return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,"0")).join(":");
@@ -154,5 +158,5 @@ window.PracticeCore=(function core(){
    const passed=tests.filter(t=>t.status==="AC").length;
    return {tests,passed,total:tests.length,score:levels[q.level].points*passed/tests.length,date:Date.now()};
  }
- return {levels,starter,normalize,validate,formatTime,fmt,run,assess};
+ return {levels,starter,normalize,validate,hasStructDefinition,formatTime,fmt,run,assess};
 })();

@@ -1,7 +1,7 @@
 # CodeLab — Ôn thi lập trình C++ cơ bản
 
-Website luyện đề tiếng Việt, 15 đề (60 bài khác nhau, mỗi bài có 20 test).
-Mỗi đề gồm 1 câu dễ (1,5 điểm), 1 câu trung bình (2,5 điểm), 2 câu khó (3 điểm/câu).
+Website luyện đề tiếng Việt, 15 đề cuối kỳ (45 bài khác nhau, mỗi bài có 20 test; tổng cộng 900 test).
+Mỗi đề có 3 câu: Câu 1 – nhập xuất, tính toán, if-else, vòng lặp cơ bản (4 điểm); Câu 2 – mảng và hàm (4 điểm); Câu 3 – bắt buộc dùng mảng struct (2 điểm).
 Đề theo tình huống thực tế, sử dụng kiến thức C++ cơ bản: nhập xuất, phép toán, if-else, vòng lặp, hàm, mảng, chuỗi, struct. Câu khó kết hợp các kiến thức này; không yêu cầu giải thuật hoặc cấu trúc dữ liệu ngoài phạm vi.
 
 ## Đưa lên mạng
@@ -16,6 +16,7 @@ https://tranthanhphong0896407715-tech.github.io/onthiltcb-cpp/
 Trình duyệt gửi code và input tới Wandbox (https://wandbox.org/) để biên dịch, chạy C++17.
 Chế độ Nộp nhanh thử gom nhiều test vào một lần biên dịch trên GNU/Linux. Bộ chạy sử dụng một tiến trình con cho mỗi test để giữ riêng input/output và trạng thái chương trình. Nếu sandbox không hỗ trợ hoặc kết quả nhóm không đầy đủ, các test thiếu được chạy lại bằng chương trình gốc. Chọn Chấm riêng từng test để đối chiếu (tối đa 4 yêu cầu đồng thời). Điểm câu = điểm tối đa × số test đúng / tổng số test.
 So sánh từng token, bỏ qua khác biệt khoảng trắng; phân biệt chữ hoa/thường.
+Câu 3 kiểm tra sơ bộ có định nghĩa struct trước khi nộp; trình chấm đầu ra không thể xác minh hoàn toàn cách sử dụng struct. Chạy thử không bắt buộc khai báo struct.
 AC: đúng; WA: sai output; CE: lỗi biên dịch; RE: lỗi thực thi; TLE: quá thời gian nếu dịch vụ báo timeout.
 Nếu dịch vụ không truy cập được, chương trình thông báo lỗi, không tạo điểm giả hoặc ghi đè kết quả cũ.
 Việc sử dụng Wandbox phụ thuộc mạng, giới hạn và khả năng phục vụ của dịch vụ; không có tài khoản API riêng.
@@ -32,14 +33,12 @@ Giới hạn mỗi test 2 giây, biên dịch 15 giây. Dừng server bằng Ctr
 
 ## Mở rộng ngân hàng
 
-`data/bank.json` chứa toàn bộ câu hỏi và đề thi.
+`data/bank.json` chứa toàn bộ câu hỏi và đề thi (`version: 2`).
 - Mỗi object trong `questions` có `id` duy nhất, `level` (easy, medium, hard), `title`, `tags` (mảng chuỗi), `desc`, `input`, `output`, `hint`, `tests` (2–20 object `{input,output,label}`).
-- Mỗi object trong `exams` có `id` duy nhất, `title`, `subtitle`, `questions` là đúng 4 ID câu theo thứ tự easy, medium, hard, hard.
+- Mỗi object trong `exams` có `id` duy nhất, `title`, `subtitle`, `questions` là đúng 3 ID câu theo thứ tự easy, medium, hard. Câu medium cần tag `Mảng`; câu hard cần tag `Mảng` và `Struct`.
 - Thêm câu và đề vào JSON rồi commit lên main để mọi người nhận bản mới. Tránh sửa ID đã dùng, vì tiến độ gắn với ID câu và đề.
 - Trong giao diện **Quản lý đề**, có thể xuất/nhập JSON và tạo đề tổ hợp từ các câu hiện có. Những đề thêm theo cách này chỉ lưu trên trình duyệt hiện tại.
 - Kết quả hiển thị là điểm lần nộp được chấm gần nhất, không phải điểm cao nhất.
 - Đồng hồ mặc định 90 phút, có thể đổi trước khi mở đề; hết giờ vẫn có thể tiếp tục vì đây là công cụ luyện tập.
 
-Bản cập nhật: 20 test/câu (400 test toàn bộ), gồm ca thường, ca biên và dữ liệu lớn. Code đã lưu vẫn được giữ; điểm từ bộ 6 test trước đây cần nộp lại với bộ test mới.
-
-Bản 4: Giữ 15 đề, 60 bài, 1.200 test. Viết lại hoặc giảm giới hạn dữ liệu của 17 câu để có thể làm bằng C++ cơ bản tới struct. Câu thay đề có ID mới nên phải làm lại; code và điểm các câu không đổi vẫn được giữ. Nộp nhanh giữ nguyên, phụ thuộc môi trường Wandbox; không bảo đảm tốc độ cố định.
+Bản 5: Đổi hẳn sang cấu trúc cuối kỳ 3 câu (4–4–2), 15 đề, 45 bài, 900 test. 36 câu mới và 9 câu giữ dữ liệu kiểm thử cũ, chọn lọc lại. Dữ liệu luyện tập bản 4 câu không bị xóa: lưu ở khóa localStorage cũ, có thể tải bản sao trong Quản lý đề; bài giữ nguyên dữ liệu test được chuyển bản nháp và kết quả hợp lệ nếu có, tính lại điểm theo thang mới. Đồng hồ và đề tổ hợp bắt đầu mới. Nộp nhanh giữ nguyên, phụ thuộc Wandbox.
