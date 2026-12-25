@@ -163,7 +163,7 @@
  });
  async function init(){
    try{
-     const response=await fetch("./data/bank.json?v=5",{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);
+     const response=await fetch("./data/bank.json?v=7",{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);
      base=C.validate(await response.json());bank=base;
      if(!current&&legacy){
        // Only migrate retained questions with exactly the same test data. Keep the entire older key intact.

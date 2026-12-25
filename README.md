@@ -1,6 +1,6 @@
 # CodeLab — Ôn thi lập trình C++ cơ bản
 
-Website luyện đề tiếng Việt, 15 đề cuối kỳ (45 bài khác nhau, mỗi bài có 20 test; tổng cộng 900 test).
+Website luyện đề tiếng Việt, 30 đề cuối kỳ (90 bài khác nhau, mỗi bài có 20 test; tổng cộng 1800 test).
 Mỗi đề có 3 câu: Câu 1 – nhập xuất, tính toán, if-else, vòng lặp cơ bản (4 điểm); Câu 2 – mảng và hàm (4 điểm); Câu 3 – bắt buộc dùng mảng struct (2 điểm).
 Đề theo tình huống thực tế, sử dụng kiến thức C++ cơ bản: nhập xuất, phép toán, if-else, vòng lặp, hàm, mảng, chuỗi, struct. Câu khó kết hợp các kiến thức này; không yêu cầu giải thuật hoặc cấu trúc dữ liệu ngoài phạm vi.
 
